@@ -1,0 +1,72 @@
+<resources>
+    <!-- NFC Reader Plugin Messages - French -->
+    
+    <!-- Reading process messages -->
+    <string name="reading_document">Lecture du document. Ne déplacez ni le document ni le téléphone pendant la lecture.</string>
+    <string name="document_read_success">Document lu avec succès !</string>
+    <string name="document_read_failed">Échec de la lecture du document ou aucun document détecté.</string>
+    <string name="unexpected_error">Erreur inattendue : </string>
+    <string name="error">Erreur : </string>
+    
+    <!-- NFC related messages -->
+    <string name="nfc_not_supported">NFC non pris en charge</string>
+    <string name="nfc_reading_title">Lire la puce NFC</string>
+    <string name="nfc_reading_description">Placez le téléphone sur le document. Ne déplacez ni le document ni le téléphone pendant la lecture.</string>
+    <string name="start_reading">Démarrer la lecture</string>
+    <string name="reading_document_nfc">Lecture du document. Ne déplacez ni le document ni le téléphone pendant la lecture.</string>
+    <string name="document_read_success_nfc">Lecture document réussie ✅</string>
+    
+    <!-- Permission messages -->
+    <string name="permissions_not_granted">Permissions non accordées</string>
+    <string name="camera_permission_required">Permission caméra requise pour scanner les documents</string>
+    <string name="nfc_permission_required">Permission NFC requise pour lire les documents</string>
+    
+    <!-- Document types -->
+    <string name="passport">Passeport</string>
+    <string name="id_card">Carte d\'identité</string>
+    <string name="other">Autre</string>
+    
+    <!-- Document fields -->
+    <string name="name">Nom</string>
+    <string name="surname">Prénom</string>
+    <string name="personal_number">Numéro personnel</string>
+    <string name="gender">Genre</string>
+    <string name="date_of_birth">Date de naissance</string>
+    <string name="date_of_expiry">Date d\'expiration</string>
+    <string name="document_number">Numéro de document</string>
+    <string name="nationality">Nationalité</string>
+    <string name="issuer_authority">Autorité émettrice</string>
+    <string name="document_type">Type de document</string>
+    <string name="document_country">Pays du document</string>
+    
+    <!-- UI elements -->
+    <string name="start">Commencer</string>
+    <string name="begin">Démarrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="ok">OK</string>
+    <string name="retry">Réessayer</string>
+    <string name="close">Fermer</string>
+    
+    <!-- Status messages -->
+    <string name="processing">Traitement...</string>
+    <string name="scanning">Numérisation...</string>
+    <string name="connecting">Connexion...</string>
+    <string name="authenticating">Authentification...</string>
+    <string name="reading_data">Lecture des données...</string>
+    
+    <!-- Image related messages -->
+    <string name="no_image_available">Aucune image disponible</string>
+    <string name="image_load_failed">Échec du chargement de l\'image</string>
+    <string name="image_not_available">Image non disponible</string>
+    
+    <!-- Section headers -->
+    <string name="personal_information">Informations personnelles</string>
+    <string name="document_information">Informations document</string>
+    
+    <!-- Legacy strings -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="title_activity_mrzreader">MRZReaderActivity</string>
+    <string name="title_home">Home</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Define missing color resources for API 34+ -->
+    <!-- Material Design 3 system colors -->
+    <color name="system_background_dark">#121212</color>
+    <color name="system_error_dark">#CF6679</color>
+    <color name="system_error_container_dark">#B00020</color>
+    <color name="system_on_surface_light">#000000</color>
+    <color name="system_primary_light">#6200EE</color>
+    <color name="system_surface_light">#FFFFFF</color>
+    <color name="system_on_background_dark">#FFFFFF</color>
+    <color name="system_on_error_dark">#000000</color>
+    <color name="system_on_error_container_dark">#FFFFFF</color>
+    <color name="system_on_primary_dark">#000000</color>
+    <color name="system_on_primary_container_dark">#000000</color>
+    <color name="system_on_secondary_dark">#000000</color>
+    <color name="system_on_secondary_container_dark">#000000</color>
+    <color name="system_on_surface_dark">#FFFFFF</color>
+    <color name="system_on_surface_variant_dark">#B3FFFFFF</color>
+    <color name="system_on_tertiary_dark">#000000</color>
+    <color name="system_on_tertiary_container_dark">#000000</color>
+    <color name="system_outline_dark">#B3FFFFFF</color>
+    <color name="system_outline_variant_dark">#80FFFFFF</color>
+    <color name="system_primary_dark">#BB86FC</color>
+    
+    <!-- Additional system colors that might be needed -->
+    <color name="system_secondary_dark">#03DAC6</color>
+    <color name="system_secondary_container_dark">#018786</color>
+    <color name="system_tertiary_dark">#03DAC6</color>
+    <color name="system_tertiary_container_dark">#018786</color>
+    <color name="system_surface_dark">#121212</color>
+    <color name="system_surface_variant_dark">#424242</color>
+    <color name="system_inverse_surface_dark">#FFFFFF</color>
+    <color name="system_inverse_on_surface_dark">#000000</color>
+    <color name="system_inverse_primary_dark">#6200EE</color>
+    <color name="system_shadow_dark">#000000</color>
+    <color name="system_scrim_dark">#000000</color>
+    <color name="system_surface_bright_dark">#1E1E1E</color>
+    <color name="system_surface_dim_dark">#0A0A0A</color>
+</resources>
