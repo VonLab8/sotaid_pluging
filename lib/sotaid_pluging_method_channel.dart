@@ -26,6 +26,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
   // Environment mode and authentication
   // bool _isSandboxMode = true; // Default to sandbox mode
   String? _bearerToken;
+  String _livenessDetectionType = 'active'; // Default to active
 
   @override
   Future<String?> getPlatformVersion() async {
@@ -40,13 +41,17 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
 
   /// Initialize the plugin with environment configuration and bearer token
   @override
-  void initialize({bool sandboxMode = true, String? bearerToken}) {
+  void initialize({bool sandboxMode = true, String? bearerToken, String livenessDetectionType = 'active'}) {
     // _isSandboxMode = sandboxMode;
     _bearerToken = bearerToken;
+    _livenessDetectionType = livenessDetectionType;
   }
 
   /// Check if bearer token is valid
   bool get _hasValidBearerToken => _bearerToken != null && _bearerToken!.isNotEmpty;
+  
+  /// Get current liveness detection type
+  String get livenessDetectionType => _livenessDetectionType;
 
   /// Get device language for Accept-Language header
   String getDeviceLanguage() {
@@ -104,6 +109,9 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
         sessionData.forEach((key, value) {
           request.fields[key] = value.toString();
         });
+        
+        // Add liveness detection type
+        request.fields['liveness_detection_type'] = _livenessDetectionType;
 
         // Add document file
         final documentStream = http.ByteStream(documentFile.openRead());
@@ -116,7 +124,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
           filename: documentFile.path.split('/').last,
         ));
 
-        final streamedResponse = await request.send();
+        final streamedResponse = await request.send().timeout(const Duration(minutes: 2));
         final response = await http.Response.fromStream(streamedResponse);
 
         if (response.statusCode == 200 || response.statusCode == 201) {
@@ -135,6 +143,9 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
         }
       } else {
         // Standard JSON request when no document file
+        // Add liveness detection type to session data
+        sessionData['liveness_detection_type'] = _livenessDetectionType;
+        
         final headers = getHeaders();
         print('🔑 createVerificationSession: JSON request headers: $headers');
         print('🔑 createVerificationSession: Request URL: $_baseApiUrl/verification_sessions');
@@ -153,7 +164,11 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
         
         // Try using Dio instead of http package to see if that helps
         try {
-          final dio = Dio();
+          final dio = Dio(BaseOptions(
+            connectTimeout: const Duration(seconds: 30),
+            receiveTimeout: const Duration(minutes: 2),
+            sendTimeout: const Duration(minutes: 1),
+          ));
           dio.options.headers.addAll(headers);
           
           print('🔑 Using Dio for HTTP request');
@@ -188,7 +203,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
             Uri.parse('$_baseApiUrl/verification_sessions'),
             headers: headers,
             body: jsonEncode(sessionData),
-          );
+          ).timeout(const Duration(minutes: 2));
           
           print('🔑 HTTP Response received:');
           print('🔑 Status Code: ${httpResponse.statusCode}');
@@ -256,7 +271,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
         ));
       }
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(minutes: 2));
       final response = await http.Response.fromStream(streamedResponse);
 
       if (response.statusCode == 200) {
@@ -312,7 +327,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
         ));
       }
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(minutes: 2));
       final response = await http.Response.fromStream(streamedResponse);
 
       if (response.statusCode == 200) {
@@ -369,7 +384,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
         ));
       }
 
-      final streamedResponse = await request.send();
+      final streamedResponse = await request.send().timeout(const Duration(minutes: 2));
       final response = await http.Response.fromStream(streamedResponse);
 
       if (response.statusCode == 200) {
@@ -399,7 +414,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
       final response = await http.get(
         Uri.parse('$_baseApiUrl/countries'),
         headers: getHeaders(),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         final List<dynamic> countriesJson = jsonDecode(response.body);
@@ -418,7 +433,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
       final response = await http.get(
         Uri.parse('$_baseApiUrl/verification_sessions/$sessionId'),
         headers: getHeaders(),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
@@ -681,7 +696,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
       final response = await http.get(
         Uri.parse('$_sotaidApiUrl/verification_sessions/$sessionId'),
         headers: getHeaders(),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
@@ -706,7 +721,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
       final response = await http.get(
         uri,
         headers: getHeaders(),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
@@ -728,7 +743,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
         Uri.parse('$_sotaidApiUrl/customers'),
         headers: getHeaders(),
         body: jsonEncode(customerData),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         return jsonDecode(response.body);
@@ -748,7 +763,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
         Uri.parse('$_sotaidApiUrl/customers/$customerId'),
         headers: getHeaders(),
         body: jsonEncode(customerData),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
@@ -767,7 +782,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
       final response = await http.get(
         Uri.parse('$_sotaidApiUrl/customers/$customerId'),
         headers: getHeaders(),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
@@ -792,7 +807,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
       final response = await http.get(
         uri,
         headers: getHeaders(),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200) {
         return jsonDecode(response.body);
@@ -811,7 +826,7 @@ class MethodChannelSotaidPluging extends SotaidPlugingPlatform {
       final response = await http.delete(
         Uri.parse('$_sotaidApiUrl/customers/$customerId'),
         headers: getHeaders(),
-      );
+      ).timeout(const Duration(seconds: 30));
 
       if (response.statusCode == 200 || response.statusCode == 204) {
         return true;

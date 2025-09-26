@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import 'powered_by_widget.dart';
+import 'error_handler.dart';
 
 class VideoPreviewPage extends StatefulWidget {
   final File videoFile;
@@ -88,6 +89,7 @@ class _VideoPreviewPageState extends State<VideoPreviewPage> {
     return '$twoDigitMinutes:$twoDigitSeconds';
   }
 
+
   Future<void> _handleVerificationSubmission() async {
     if (_isSubmitting) return;
     
@@ -103,11 +105,8 @@ class _VideoPreviewPageState extends State<VideoPreviewPage> {
         _isSubmitting = false;
       });
       
-      // Extract the actual error message without parsing/translating
-      String errorMessage = e.toString();
-      if (errorMessage.startsWith('Exception: ')) {
-        errorMessage = errorMessage.substring('Exception: '.length);
-      }
+      // Convert technical error to user-friendly message
+      String errorMessage = ErrorHandler.getUserFriendlyErrorMessage(e);
       
       setState(() {
         _errorMessage = errorMessage;

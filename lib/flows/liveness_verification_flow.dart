@@ -6,11 +6,13 @@ import 'shared/powered_by_widget.dart';
 class LivenessVerificationFlow extends StatefulWidget {
   final Function(VerificationResponse)? onVerificationComplete;
   final Function(String)? onError;
+  final SotaIdPlugin? plugin;
 
   const LivenessVerificationFlow({
     Key? key,
     this.onVerificationComplete,
     this.onError,
+    this.plugin,
   }) : super(key: key);
 
   @override
@@ -18,7 +20,7 @@ class LivenessVerificationFlow extends StatefulWidget {
 }
 
 class _LivenessVerificationFlowState extends State<LivenessVerificationFlow> {
-  final SotaIdPlugin _plugin = SotaIdPlugin();
+  late final SotaIdPlugin _plugin;
   int _page = 0; // 0 consent, 1 face, 2 result
   bool _acceptFaceRecording = false;
   bool _acceptPrivacyPolicy = false;
@@ -30,6 +32,7 @@ class _LivenessVerificationFlowState extends State<LivenessVerificationFlow> {
   @override
   void initState() {
     super.initState();
+    _plugin = widget.plugin ?? SotaIdPlugin();
     // Token is expected to be provided via SotaIdPlugin.initialize() by the host app
   }
 

@@ -8,12 +8,14 @@ class FacematchVerificationFlow extends StatefulWidget {
   final Function(VerificationResponse)? onVerificationComplete;
   final Function(String)? onError;
   final File documentFile;
+  final SotaIdPlugin? plugin;
 
   const FacematchVerificationFlow({
     Key? key,
     required this.documentFile,
     this.onVerificationComplete,
     this.onError,
+    this.plugin,
   }) : super(key: key);
 
   @override
@@ -21,7 +23,7 @@ class FacematchVerificationFlow extends StatefulWidget {
 }
 
 class _FacematchVerificationFlowState extends State<FacematchVerificationFlow> {
-  final SotaIdPlugin _plugin = SotaIdPlugin();
+  late final SotaIdPlugin _plugin;
   int _page = 0; // 0 consent, 1 face, 2 result
   bool _acceptFaceRecording = false;
   bool _acceptPrivacyPolicy = false;
@@ -33,6 +35,7 @@ class _FacematchVerificationFlowState extends State<FacematchVerificationFlow> {
   @override
   void initState() {
     super.initState();
+    _plugin = widget.plugin ?? SotaIdPlugin();
     // Token is expected to be provided via SotaIdPlugin.initialize() by the host app
   }
 

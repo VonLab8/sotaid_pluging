@@ -7,6 +7,7 @@
 
 import 'dart:io';
 import 'sotaid_pluging_platform_interface.dart';
+import 'sotaid_pluging_method_channel.dart';
 import 'sotaid_plugin.dart';
 export 'flows/flows.dart';
 
@@ -16,9 +17,12 @@ class SotaidPluging {
   }
 
   /// Initialize the plugin with configuration options and bearer token
-  void initialize({bool sandboxMode = true, String? bearerToken}) {
-    SotaidPlugingPlatform.instance.initialize(sandboxMode: sandboxMode, bearerToken: bearerToken);
+  void initialize({bool sandboxMode = true, String? bearerToken, String livenessDetectionType = 'active'}) {
+    SotaidPlugingPlatform.instance.initialize(sandboxMode: sandboxMode, bearerToken: bearerToken, livenessDetectionType: livenessDetectionType);
   }
+  
+  /// Get current liveness detection type
+  String get livenessDetectionType => (SotaidPlugingPlatform.instance as MethodChannelSotaidPluging).livenessDetectionType;
 
   /// Create a new verification session
   Future<Map<String, dynamic>> createVerificationSession(Map<String, dynamic> sessionData, {File? documentFile}) {

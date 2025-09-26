@@ -35,11 +35,13 @@ class SotaIdVerificationFlow extends StatelessWidget {
           documentFile: documentFile!,
           onVerificationComplete: onVerificationComplete,
           onError: onError,
+          plugin: plugin,
         );
       case VerificationType.liveness:
         return LivenessVerificationFlow(
           onVerificationComplete: onVerificationComplete,
           onError: onError,
+          plugin: plugin,
         );
     }
   }

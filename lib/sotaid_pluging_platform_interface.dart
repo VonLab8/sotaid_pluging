@@ -35,7 +35,7 @@ abstract class SotaidPlugingPlatform extends PlatformInterface {
   }
 
   /// Initialize the plugin with configuration options and bearer token
-  void initialize({bool sandboxMode = true, String? bearerToken}) {
+  void initialize({bool sandboxMode = true, String? bearerToken, String livenessDetectionType = 'active'}) {
     throw UnimplementedError('initialize() has not been implemented.');
   }
 

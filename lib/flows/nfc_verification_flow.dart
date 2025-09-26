@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../sotaid_plugin.dart';
 import 'shared/nfc_face_capture_widget.dart';
 import 'shared/powered_by_widget.dart';
+import 'shared/error_handler.dart';
 
 class NfcVerificationFlow extends StatefulWidget {
   final Function(VerificationResponse)? onVerificationComplete;
@@ -63,9 +64,9 @@ class _NfcVerificationFlowState extends State<NfcVerificationFlow> {
       
       setState(() {
         _isLoading = false;
-        _errorMessage = e.toString();
+        _errorMessage = ErrorHandler.getUserFriendlyErrorMessage(e);
       });
-      widget.onError?.call('Failed to create verification session: $e');
+      widget.onError?.call(ErrorHandler.getUserFriendlyErrorMessage(e));
     }
   }
 
@@ -178,11 +179,12 @@ class _NfcVerificationFlowState extends State<NfcVerificationFlow> {
       
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Error reading NFC document: $e';
+        _errorMessage = ErrorHandler.getUserFriendlyErrorMessage(e);
       });
-      widget.onError?.call('Error reading NFC document: $e');
+      widget.onError?.call(ErrorHandler.getUserFriendlyErrorMessage(e));
     }
   }
+
 
   void _handleVerificationResponse(VerificationResponse response) {
     setState(() {

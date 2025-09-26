@@ -75,11 +75,13 @@ class _NfcFaceCaptureWidgetState extends State<NfcFaceCaptureWidget> {
             title: 'Étape 1',
             description: 'Centrez votre visage. Vous devez être seul dans le cadre.',
           ),
-          _buildStepTile(
-            imageUrl: 'https://www.sotaid.com/img/GIF12.gif',
-            title: 'Étape 2',
-            description: 'Tournez votre visage vers la droite puis vers la gauche.',
-          ),
+          // Only show head turn instruction for active liveness detection
+          if (widget.plugin.livenessDetectionType == 'active')
+            _buildStepTile(
+              imageUrl: 'https://www.sotaid.com/img/GIF12.gif',
+              title: 'Étape 2',
+              description: 'Tournez votre visage vers la droite puis vers la gauche.',
+            ),
           InkWell(
             onTap: () => setState(() => _showAdditionalInstructions = !_showAdditionalInstructions),
             child: Row(children: [

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../sotaid_plugin.dart';
 import 'powered_by_widget.dart';
+import 'error_handler.dart';
 
 class ImagePreviewScreen extends StatefulWidget {
   final File imageFile;
@@ -84,7 +85,7 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
     } catch (e) {
       setState(() {
         _isVerifying = false;
-        _errorMessage = 'Erreur de vérification: $e';
+        _errorMessage = ErrorHandler.getUserFriendlyErrorMessage(e);
       });
     }
   }

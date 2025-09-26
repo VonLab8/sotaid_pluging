@@ -186,34 +186,6 @@ class VerificationStatusPage extends StatelessWidget {
       ),
     );
   }
-
-  Widget _buildDetailRow(String label, String value) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 80,
-          child: Text(
-            label,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Colors.grey.shade700,
-            ),
-          ),
-        ),
-        Expanded(
-          child: Text(
-            value,
-            style: TextStyle(
-              fontSize: 14,
-              color: Colors.black87,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 
@@ -231,12 +203,13 @@ class _MyHomePageState extends State<MyHomePage> {
   final SotaIdPlugin _sotaIdPlugin = SotaIdPlugin();
   String _bearerToken = 'sotaboost'; // Test token for sandbox
   bool _hasPendingVerification = false; // Track pending verification state
+  String _livenessDetectionType = 'active'; // Track liveness detection type
 
   @override
   void initState() {
     super.initState();
     // Initialize plugin with bearer token (defaults to sandbox mode)
-    _sotaIdPlugin.initialize(bearerToken: _bearerToken);
+    _sotaIdPlugin.initialize(bearerToken: _bearerToken, livenessDetectionType: _livenessDetectionType);
     _checkPendingVerificationOnStartup();
   }
   
@@ -558,6 +531,22 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
+  /// Toggle liveness detection type and reinitialize plugin
+  void _toggleLivenessDetectionType() {
+    setState(() {
+      _livenessDetectionType = _livenessDetectionType == 'active' ? 'passive' : 'active';
+    });
+    
+    // Reinitialize plugin with new liveness detection type
+    _sotaIdPlugin.initialize(bearerToken: _bearerToken, livenessDetectionType: _livenessDetectionType);
+    
+    // Show feedback to user
+    _showSnackBar(
+      'Mode de détection de vie changé en: ${_livenessDetectionType == 'active' ? 'Actif' : 'Passif'}',
+      backgroundColor: Colors.blue,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -566,6 +555,15 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         actions: [
+          // Liveness detection type toggle button
+          IconButton(
+            onPressed: _toggleLivenessDetectionType,
+            icon: Icon(
+              _livenessDetectionType == 'active' ? Icons.visibility : Icons.visibility_off,
+              color: _livenessDetectionType == 'active' ? Colors.green : Colors.blue,
+            ),
+            tooltip: 'Mode: ${_livenessDetectionType == 'active' ? 'Actif' : 'Passif'}',
+          ),
           if (_hasPendingVerification)
             IconButton(
               onPressed: () async {
@@ -959,7 +957,7 @@ class _ImageUploadPageState extends State<ImageUploadPage> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             children: [
@@ -1024,115 +1022,114 @@ class _ImageUploadPageState extends State<ImageUploadPage> {
               SizedBox(height: 32),
 
               // Image Upload Area
-              Expanded(
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade50,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: _selectedImage != null ? Colors.green.shade300 : Colors.grey.shade300,
-                      width: 2,
-                    ),
+              Container(
+                height: MediaQuery.of(context).size.height * 0.4,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: _selectedImage != null ? Colors.green.shade300 : Colors.grey.shade300,
+                    width: 2,
                   ),
-                  child: _isLoading
-                      ? Center(
-                          child: Column(
+                ),
+                child: _isLoading
+                    ? Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircularProgressIndicator(),
+                            SizedBox(height: 16),
+                            Text(
+                              'Chargement...',
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey.shade600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    : _selectedImage != null
+                        ? Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              CircularProgressIndicator(),
+                              Icon(
+                                Icons.check_circle,
+                                color: Colors.green,
+                                size: 60,
+                              ),
                               SizedBox(height: 16),
                               Text(
-                                'Chargement...',
+                                'Image sélectionnée',
                                 style: TextStyle(
-                                  fontSize: 16,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.green,
+                                ),
+                              ),
+                              SizedBox(height: 8),
+                              Text(
+                                'Document de référence prêt',
+                                style: TextStyle(
+                                  fontSize: 14,
                                   color: Colors.grey.shade600,
+                                ),
+                              ),
+                              SizedBox(height: 24),
+                              TextButton(
+                                onPressed: _pickImage,
+                                child: Text(
+                                  'Changer l\'image',
+                                  style: TextStyle(
+                                    color: Colors.blue,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        : Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.cloud_upload_outlined,
+                                size: 80,
+                                color: Colors.grey.shade400,
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                'Aucune image sélectionnée',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.grey.shade600,
+                                ),
+                              ),
+                              SizedBox(height: 8),
+                              Text(
+                                'Tapez pour sélectionner une image',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.grey.shade500,
+                                ),
+                              ),
+                              SizedBox(height: 24),
+                              ElevatedButton.icon(
+                                onPressed: _pickImage,
+                                icon: Icon(Icons.upload_file),
+                                label: Text('Sélectionner Image'),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: Colors.blue,
+                                  foregroundColor: Colors.white,
+                                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
                                 ),
                               ),
                             ],
                           ),
-                        )
-                      : _selectedImage != null
-                          ? Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.check_circle,
-                                  color: Colors.green,
-                                  size: 60,
-                                ),
-                                SizedBox(height: 16),
-                                Text(
-                                  'Image sélectionnée',
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.green,
-                                  ),
-                                ),
-                                SizedBox(height: 8),
-                                Text(
-                                  'Document de référence prêt',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.grey.shade600,
-                                  ),
-                                ),
-                                SizedBox(height: 24),
-                                TextButton(
-                                  onPressed: _pickImage,
-                                  child: Text(
-                                    'Changer l\'image',
-                                    style: TextStyle(
-                                      color: Colors.blue,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            )
-                          : Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.cloud_upload_outlined,
-                                  size: 80,
-                                  color: Colors.grey.shade400,
-                                ),
-                                SizedBox(height: 16),
-                                Text(
-                                  'Aucune image sélectionnée',
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.grey.shade600,
-                                  ),
-                                ),
-                                SizedBox(height: 8),
-                                Text(
-                                  'Tapez pour sélectionner une image',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.grey.shade500,
-                                  ),
-                                ),
-                                SizedBox(height: 24),
-                                ElevatedButton.icon(
-                                  onPressed: _pickImage,
-                                  icon: Icon(Icons.upload_file),
-                                  label: Text('Sélectionner Image'),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.blue,
-                                    foregroundColor: Colors.white,
-                                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                ),
               ),
               SizedBox(height: 32),
 

@@ -12,10 +12,13 @@ import 'flows/shared/custom_face_recording_widget.dart';
 class SotaIdPlugin {
   final SotaidPluging _plugin = SotaidPluging();
   final ImagePicker _imagePicker = ImagePicker();
+  
+  /// Get current liveness detection type
+  String get livenessDetectionType => _plugin.livenessDetectionType;
 
   /// Initialize the plugin with environment configuration and bearer token
-  void initialize({bool sandboxMode = true, String? bearerToken}) {
-    _plugin.initialize(sandboxMode: sandboxMode, bearerToken: bearerToken);
+  void initialize({bool sandboxMode = true, String? bearerToken, String livenessDetectionType = 'active'}) {
+    _plugin.initialize(sandboxMode: sandboxMode, bearerToken: bearerToken, livenessDetectionType: livenessDetectionType);
   }
 
   /// Check if the app has necessary permissions
@@ -240,6 +243,7 @@ class SotaIdPlugin {
             onCancel: () {
               Navigator.of(context).pop(null);
             },
+            livenessDetectionType: livenessDetectionType,
           ),
         ),
       );

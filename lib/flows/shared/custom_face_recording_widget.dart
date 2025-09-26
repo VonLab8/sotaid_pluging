@@ -7,11 +7,13 @@ import 'face_outline_painter.dart';
 class CustomFaceRecordingWidget extends StatefulWidget {
   final Function(File) onVideoRecorded;
   final VoidCallback onCancel;
+  final String livenessDetectionType;
 
   const CustomFaceRecordingWidget({
     Key? key,
     required this.onVideoRecorded,
     required this.onCancel,
+    this.livenessDetectionType = 'active',
   }) : super(key: key);
 
   @override
@@ -28,11 +30,19 @@ class _CustomFaceRecordingWidgetState extends State<CustomFaceRecordingWidget> w
   late AnimationController _frameAnimationController;
   late AnimationController _pulseAnimationController;
 
-  final List<Map<String, dynamic>> _instructions = [
-    {'text': 'Regardez directement la caméra', 'duration': 2},
-    {'text': 'Tournez légèrement la tête vers la gauche', 'duration': 4},
-    {'text': 'Tournez légèrement la tête vers la droite', 'duration': 4},
-  ];
+  List<Map<String, dynamic>> get _instructions {
+    if (widget.livenessDetectionType == 'passive') {
+      return [
+        {'text': 'Regardez directement la caméra', 'duration': 4},
+      ];
+    } else {
+      return [
+        {'text': 'Regardez directement la caméra', 'duration': 2},
+        {'text': 'Tournez légèrement la tête vers la gauche', 'duration': 4},
+        {'text': 'Tournez légèrement la tête vers la droite', 'duration': 4},
+      ];
+    }
+  }
 
   @override
   void initState() {
